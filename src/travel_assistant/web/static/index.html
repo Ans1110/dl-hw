@@ -1,0 +1,1735 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+  <head>
+    <meta charset="utf-8" />
+    <meta
+      name="viewport"
+      content="width=device-width, initial-scale=1, viewport-fit=cover"
+    />
+    <title>台灣旅遊行程助理</title>
+    <link
+      rel="icon"
+      href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'%3E%3Crect x='2' y='2' width='28' height='28' rx='5' fill='%23c8361d'/%3E%3Ctext x='16' y='23' font-size='19' text-anchor='middle' fill='white' font-family='serif'%3E旅%3C/text%3E%3C/svg%3E"
+    />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link
+      rel="stylesheet"
+      href="https://fonts.googleapis.com/css2?family=Noto+Serif+TC:wght@600;900&family=Noto+Sans+TC:wght@400;500;700&family=LXGW+WenKai+TC&family=IBM+Plex+Mono:wght@500;600&display=swap"
+    />
+    <link
+      rel="stylesheet"
+      href="https://unpkg.com/leaflet@1.9.4/dist/leaflet.css"
+    />
+    <script src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"></script>
+    <style>
+      :root {
+        --paper: #f3ede1;
+        --paper-2: #fbf8f1;
+        --paper-3: #ece4d3;
+        --ink: #1d1a16;
+        --muted: #786f62;
+        --line: #dcd2bf;
+        --line-strong: #c4b79e;
+        --seal: #c8361d;
+        --seal-ink: #fff8ef;
+        --jade: #1f6f5c;
+        --warn: #a3471a;
+        --ticket: #eadcbd;
+        --ticket-ink: #3b2f1f;
+        --ticket-line: #c9b48a;
+        --user: #1d1a16;
+        --user-ink: #f6f0e3;
+        --shadow:
+          0 1px 0 rgba(60, 40, 10, 0.05),
+          0 8px 24px -12px rgba(60, 40, 10, 0.25);
+        --map-filter: sepia(0.28) saturate(0.75) brightness(1.02);
+        --serif: "Noto Serif TC", "Songti TC", serif;
+        --sans: "Noto Sans TC", "PingFang TC", sans-serif;
+        --hand: "LXGW WenKai TC", "Kaiti TC", var(--serif);
+        --mono: "IBM Plex Mono", ui-monospace, monospace;
+        color-scheme: light;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root:not([data-theme="light"]) {
+          --paper: #17140f;
+          --paper-2: #201c16;
+          --paper-3: #29241c;
+          --ink: #eee6d6;
+          --muted: #a59a87;
+          --line: #3a3329;
+          --line-strong: #51483a;
+          --seal: #e8573c;
+          --seal-ink: #1a0f0b;
+          --jade: #62c2a4;
+          --warn: #f0a070;
+          --ticket: #3a3122;
+          --ticket-ink: #f1e4c8;
+          --ticket-line: #5e4f35;
+          --user: #eee6d6;
+          --user-ink: #17140f;
+          --shadow:
+            0 1px 0 rgba(0, 0, 0, 0.3), 0 10px 28px -14px rgba(0, 0, 0, 0.7);
+          --map-filter: invert(1) hue-rotate(180deg) brightness(0.82)
+            contrast(0.92) sepia(0.2);
+          color-scheme: dark;
+        }
+      }
+      * {
+        box-sizing: border-box;
+      }
+      html,
+      body {
+        height: 100%;
+      }
+      body {
+        margin: 0;
+        color: var(--ink);
+        background-color: var(--paper);
+        background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .4 0 0 0 0 .3 0 0 0 0 .15 0 0 0 .06 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+        font: 15px/1.65 var(--sans);
+        display: grid;
+        grid-template-rows: auto 1fr;
+        height: 100dvh;
+        overflow: hidden;
+      }
+      button {
+        font: inherit;
+        color: inherit;
+        cursor: pointer;
+      }
+      :focus-visible {
+        outline: 2px solid var(--seal);
+        outline-offset: 2px;
+      }
+
+      /* ── header ─────────────────────────────── */
+      header {
+        display: flex;
+        align-items: center;
+        gap: 14px;
+        flex-wrap: wrap;
+        padding: 12px 22px;
+        border-bottom: 1px solid var(--line);
+        animation: rise 0.5s ease both;
+      }
+      .seal {
+        width: 38px;
+        height: 38px;
+        flex: none;
+        display: grid;
+        place-items: center;
+        background: var(--seal);
+        color: var(--seal-ink);
+        border-radius: 6px;
+        transform: rotate(-4deg);
+        font: 900 22px/1 var(--serif);
+        box-shadow: inset 0 0 0 2px rgba(255, 255, 255, 0.18);
+      }
+      .brand h1 {
+        margin: 0;
+        font: 900 19px/1.2 var(--serif);
+        letter-spacing: 0.04em;
+      }
+      .pills {
+        margin-left: auto;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+      }
+      .pill {
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+        padding: 3px 10px;
+        border: 1px solid var(--line);
+        border-radius: 99px;
+        background: var(--paper-2);
+        font-size: 12px;
+        color: var(--muted);
+        max-width: 320px;
+      }
+      .pill span:last-child {
+        overflow: hidden;
+        text-overflow: ellipsis;
+        white-space: nowrap;
+      }
+      .pill i {
+        width: 7px;
+        height: 7px;
+        border-radius: 50%;
+        background: var(--line-strong);
+        flex: none;
+      }
+      .pill.ok i {
+        background: var(--jade);
+      }
+      .pill.bad i {
+        background: var(--warn);
+      }
+
+      /* ── layout ─────────────────────────────── */
+      main {
+        min-height: 0;
+        display: grid;
+        gap: 0;
+        grid-template-columns: minmax(340px, 410px) minmax(0, 1fr) minmax(
+            0,
+            1.05fr
+          );
+        grid-template-areas: "chat plan map";
+      }
+      .panel {
+        min-height: 0;
+        min-width: 0;
+        animation: rise 0.6s ease both;
+      }
+      #chat {
+        grid-area: chat;
+        display: flex;
+        flex-direction: column;
+        border-right: 1px solid var(--line);
+        background: var(--paper-2);
+      }
+      #plan {
+        grid-area: plan;
+        overflow-y: auto;
+        animation-delay: 0.08s;
+        scrollbar-gutter: stable;
+      }
+      #mapwrap {
+        grid-area: map;
+        position: relative;
+        border-left: 1px solid var(--line);
+        animation-delay: 0.16s;
+      }
+      @media (max-width: 1240px) {
+        main {
+          grid-template-columns: minmax(320px, 380px) minmax(0, 1fr);
+          grid-template-rows: minmax(0, 1.25fr) minmax(0, 1fr);
+          grid-template-areas: "chat plan" "chat map";
+        }
+        #mapwrap {
+          border-left: 0;
+          border-top: 1px solid var(--line);
+        }
+      }
+      nav.tabs {
+        display: none;
+      }
+      @media (max-width: 860px) {
+        body {
+          grid-template-rows: auto 1fr auto;
+        }
+        header {
+          padding: 10px 16px;
+        }
+        .pills {
+          margin-left: 0;
+          width: 100%;
+          flex-wrap: nowrap;
+          overflow-x: auto;
+          scrollbar-width: none;
+        }
+        .pill {
+          flex: none;
+        }
+        main {
+          grid-template-columns: 1fr;
+          grid-template-rows: 1fr;
+          grid-template-areas: "v";
+        }
+        #chat,
+        #plan,
+        #mapwrap {
+          grid-area: v;
+          border: 0;
+          display: none;
+        }
+        body[data-view="chat"] #chat {
+          display: flex;
+        }
+        body[data-view="plan"] #plan {
+          display: block;
+        }
+        body[data-view="map"] #mapwrap {
+          display: block;
+        }
+        nav.tabs {
+          display: grid;
+          grid-template-columns: repeat(3, 1fr);
+          border-top: 1px solid var(--line);
+          background: var(--paper-2);
+          padding-bottom: env(safe-area-inset-bottom);
+        }
+        nav.tabs button {
+          background: none;
+          border: 0;
+          padding: 10px 0 12px;
+          font-size: 13px;
+          color: var(--muted);
+          position: relative;
+        }
+        nav.tabs button[aria-selected="true"] {
+          color: var(--ink);
+          font-weight: 700;
+        }
+        nav.tabs button[aria-selected="true"]::before {
+          content: "";
+          position: absolute;
+          top: -1px;
+          left: 30%;
+          right: 30%;
+          height: 2px;
+          background: var(--seal);
+        }
+        nav.tabs .badge {
+          display: inline-block;
+          width: 6px;
+          height: 6px;
+          border-radius: 50%;
+          background: var(--seal);
+          margin-left: 4px;
+          vertical-align: 2px;
+        }
+      }
+
+      /* ── chat ───────────────────────────────── */
+      #log {
+        flex: 1;
+        overflow-y: auto;
+        padding: 20px 18px 8px;
+        display: flex;
+        flex-direction: column;
+        gap: 14px;
+      }
+      .msg {
+        max-width: 90%;
+        white-space: pre-wrap;
+        word-break: break-word;
+        animation: pop 0.28s ease both;
+      }
+      .msg.user {
+        align-self: flex-end;
+        background: var(--user);
+        color: var(--user-ink);
+        padding: 9px 14px;
+        border-radius: 16px 16px 4px 16px;
+      }
+      .msg.bot {
+        align-self: flex-start;
+        display: grid;
+        grid-template-columns: 26px 1fr;
+        gap: 10px;
+      }
+      .msg.bot .av {
+        width: 26px;
+        height: 26px;
+        border-radius: 5px;
+        background: var(--seal);
+        color: var(--seal-ink);
+        display: grid;
+        place-items: center;
+        font: 900 14px/1 var(--serif);
+        transform: rotate(-4deg);
+        margin-top: 2px;
+      }
+      .msg.bot .tx {
+        padding: 9px 14px;
+        background: var(--paper);
+        border: 1px solid var(--line);
+        border-radius: 4px 16px 16px 16px;
+        position: relative;
+      }
+      .msg.bot.clamp .tx {
+        max-height: 11.5em;
+        overflow: hidden;
+      }
+      .msg.bot.clamp .tx::after {
+        content: "";
+        position: absolute;
+        left: 0;
+        right: 0;
+        bottom: 0;
+        height: 3.2em;
+        background: linear-gradient(transparent, var(--paper));
+        border-radius: 0 0 16px 16px;
+      }
+      .more {
+        grid-column: 2;
+        justify-self: start;
+        background: none;
+        border: 0;
+        padding: 2px 4px;
+        color: var(--seal);
+        font-size: 13px;
+      }
+      .msg.err .tx {
+        border-color: var(--warn);
+        color: var(--warn);
+      }
+      .steps {
+        align-self: flex-start;
+        display: flex;
+        align-items: center;
+        gap: 6px;
+        margin-left: 36px;
+        font: 13px var(--hand);
+        color: var(--muted);
+        flex-wrap: wrap;
+      }
+      .steps .s {
+        padding: 1px 9px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 99px;
+      }
+      .steps .s.on {
+        border-style: solid;
+        border-color: var(--seal);
+        color: var(--seal);
+      }
+      .steps .s.on::after {
+        content: "…";
+        display: inline-block;
+        animation: blink 1s steps(2) infinite;
+      }
+      .steps .arr {
+        opacity: 0.6;
+      }
+      .quick {
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        padding: 6px 16px 10px;
+      }
+      .quick button {
+        background: var(--paper);
+        border: 1px solid var(--line-strong);
+        border-radius: 99px;
+        padding: 4px 12px;
+        font-size: 13px;
+        transition:
+          background 0.15s,
+          border-color 0.15s,
+          transform 0.15s;
+        animation: pop 0.3s ease both;
+        animation-delay: calc(var(--i) * 50ms);
+      }
+      .quick button:hover {
+        border-color: var(--seal);
+        color: var(--seal);
+        transform: translateY(-1px);
+      }
+      form#form {
+        display: flex;
+        gap: 8px;
+        padding: 12px 16px 16px;
+        border-top: 1px solid var(--line);
+      }
+      #input {
+        flex: 1;
+        min-width: 0;
+        padding: 11px 14px;
+        border-radius: 12px;
+        border: 1px solid var(--line-strong);
+        background: var(--paper);
+        color: var(--ink);
+        font: inherit;
+      }
+      #input:focus {
+        outline: none;
+        border-color: var(--seal);
+        box-shadow: 0 0 0 3px color-mix(in srgb, var(--seal) 18%, transparent);
+      }
+      #send {
+        flex: none;
+        padding: 0 18px;
+        border: 0;
+        border-radius: 12px;
+        background: var(--seal);
+        color: var(--seal-ink);
+        font-weight: 700;
+        letter-spacing: 0.1em;
+        transition:
+          filter 0.15s,
+          transform 0.15s;
+      }
+      #send:hover:not(:disabled) {
+        filter: brightness(1.08);
+        transform: translateY(-1px);
+      }
+      #send:disabled {
+        opacity: 0.45;
+        cursor: default;
+      }
+
+      /* ── plan ───────────────────────────────── */
+      .plan-inner {
+        max-width: 720px;
+        margin: 0 auto;
+        padding: 26px 26px 60px;
+      }
+      .empty {
+        padding-top: 8vh;
+        text-align: center;
+      }
+      .empty svg {
+        width: 220px;
+        max-width: 70%;
+        color: var(--line-strong);
+      }
+      .empty h2 {
+        font: 900 26px/1.3 var(--serif);
+        margin: 12px 0 6px;
+      }
+      .empty p {
+        color: var(--muted);
+        margin: 0 0 18px;
+        font-family: var(--hand);
+        font-size: 16px;
+      }
+      .cities {
+        display: flex;
+        flex-wrap: wrap;
+        justify-content: center;
+        gap: 8px;
+      }
+      .cities button {
+        background: var(--paper-2);
+        border: 1px solid var(--line);
+        border-radius: 8px;
+        padding: 8px 16px;
+        font: 600 16px var(--serif);
+        transition:
+          transform 0.15s,
+          border-color 0.15s,
+          box-shadow 0.15s;
+      }
+      .cities button:hover {
+        transform: translateY(-2px) rotate(-1deg);
+        border-color: var(--seal);
+        box-shadow: var(--shadow);
+      }
+      .trip-head {
+        display: flex;
+        align-items: flex-end;
+        gap: 14px;
+        margin-bottom: 18px;
+        position: relative;
+      }
+      .trip-head .eyebrow {
+        font: 12px var(--mono);
+        letter-spacing: 0.2em;
+        color: var(--muted);
+        text-transform: uppercase;
+      }
+      .trip-head h2 {
+        margin: 2px 0 0;
+        font: 900 clamp(30px, 4vw, 44px)/1.1 var(--serif);
+        letter-spacing: 0.06em;
+      }
+      .trip-head .range {
+        color: var(--muted);
+        font-size: 14px;
+        margin-top: 4px;
+      }
+      .stamp {
+        position: absolute;
+        right: 4px;
+        top: -4px;
+        padding: 6px 12px;
+        border: 3px double var(--seal);
+        color: var(--seal);
+        font: 900 20px var(--serif);
+        letter-spacing: 0.2em;
+        transform: rotate(-9deg);
+        border-radius: 6px;
+        opacity: 0.85;
+        animation: stamp 0.45s cubic-bezier(0.2, 1.6, 0.5, 1) both;
+      }
+      .tickets {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+        gap: 12px;
+        margin-bottom: 26px;
+      }
+      .ticket {
+        position: relative;
+        background: var(--ticket);
+        color: var(--ticket-ink);
+        border-radius: 6px;
+        padding: 12px 16px 10px;
+        box-shadow: var(--shadow);
+        -webkit-mask:
+          radial-gradient(circle 8px at 0 58%, transparent 98%, #000),
+          radial-gradient(circle 8px at 100% 58%, transparent 98%, #000);
+        -webkit-mask-composite: source-in;
+        mask-composite: intersect;
+        animation: rise 0.45s ease both;
+      }
+      .ticket .top {
+        display: flex;
+        justify-content: space-between;
+        font: 600 12px var(--mono);
+        letter-spacing: 0.08em;
+        opacity: 0.8;
+      }
+      .ticket .route {
+        display: grid;
+        grid-template-columns: auto 1fr auto;
+        align-items: end;
+        gap: 10px;
+        margin: 8px 0 10px;
+      }
+      .ticket .st b {
+        display: block;
+        font: 900 20px/1.1 var(--serif);
+      }
+      .ticket .st span {
+        font: 600 15px var(--mono);
+      }
+      .ticket .st:last-child {
+        text-align: right;
+      }
+      .ticket .line {
+        border-bottom: 2px dotted var(--ticket-line);
+        margin-bottom: 14px;
+        position: relative;
+      }
+      .ticket .line::after {
+        content: "▶";
+        position: absolute;
+        right: -4px;
+        top: -8px;
+        font-size: 10px;
+        color: var(--ticket-line);
+      }
+      .ticket .bot {
+        display: flex;
+        justify-content: space-between;
+        gap: 8px;
+        border-top: 1px dashed var(--ticket-line);
+        padding-top: 7px;
+        font-size: 13px;
+      }
+      .ticket .tag {
+        font: 900 12px var(--serif);
+        padding: 0 6px;
+        border: 1.5px solid currentColor;
+        border-radius: 3px;
+        margin-right: 6px;
+      }
+      .ticket .est {
+        color: var(--warn);
+        font-size: 12px;
+      }
+
+      .day {
+        margin-bottom: 30px;
+      }
+      .day-h {
+        display: flex;
+        align-items: baseline;
+        gap: 10px;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        padding: 8px 0;
+        background: linear-gradient(var(--paper) 75%, transparent);
+      }
+      .day-h .n {
+        font: 900 15px var(--serif);
+        color: var(--paper-2);
+        background: var(--c);
+        border-radius: 4px;
+        padding: 1px 9px;
+        transform: rotate(-2deg);
+      }
+      .day-h h3 {
+        margin: 0;
+        font: 900 20px var(--serif);
+      }
+      .day-h .d {
+        color: var(--muted);
+        font-size: 13px;
+      }
+      .day-h button {
+        margin-left: auto;
+        background: none;
+        border: 0;
+        color: var(--muted);
+        font-size: 12px;
+        padding: 2px 6px;
+      }
+      .day-h button:hover {
+        color: var(--seal);
+      }
+      ol.tl {
+        list-style: none;
+        margin: 4px 0 0;
+        padding: 0;
+      }
+      .tl li {
+        display: grid;
+        grid-template-columns: 64px 28px 1fr;
+        column-gap: 12px;
+        animation: rise 0.4s ease both;
+        animation-delay: calc(var(--i) * 45ms);
+      }
+      .tl .time {
+        text-align: right;
+        font: 600 14px/1.3 var(--mono);
+        padding-top: 12px;
+      }
+      .tl .time small {
+        display: block;
+        color: var(--muted);
+        font-size: 12px;
+        font-weight: 500;
+      }
+      .tl .rail {
+        position: relative;
+        display: flex;
+        justify-content: center;
+      }
+      .tl .rail::before {
+        content: "";
+        position: absolute;
+        top: 0;
+        bottom: 0;
+        width: 2px;
+        background: color-mix(in srgb, var(--c) 35%, transparent);
+      }
+      .tl li:first-child .rail::before {
+        top: 16px;
+      }
+      .tl li:last-child .rail::before {
+        bottom: calc(100% - 16px);
+      }
+      .tl .pin {
+        position: relative;
+        margin-top: 10px;
+        width: 26px;
+        height: 26px;
+        border-radius: 50%;
+        background: var(--c);
+        color: #fff;
+        display: grid;
+        place-items: center;
+        font: 600 12px var(--mono);
+        box-shadow: 0 0 0 4px var(--paper);
+      }
+      .tl .card {
+        margin: 4px 0;
+        padding: 10px 14px;
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        background: var(--paper-2);
+        cursor: pointer;
+        transition:
+          border-color 0.15s,
+          transform 0.15s,
+          box-shadow 0.15s;
+        text-align: left;
+        width: 100%;
+      }
+      .tl .card:hover,
+      .tl .card.hl {
+        border-color: var(--c);
+        transform: translateX(3px);
+        box-shadow: var(--shadow);
+      }
+      .tl .card h4 {
+        margin: 0;
+        font: 700 16px/1.35 var(--serif);
+      }
+      .tl .card .desc {
+        margin: 4px 0 0;
+        color: var(--muted);
+        font-size: 13px;
+        white-space: pre-line;
+      }
+      .tl .card .desc.clamp {
+        display: -webkit-box;
+        -webkit-line-clamp: 2;
+        -webkit-box-orient: vertical;
+        overflow: hidden;
+      }
+      .tl .card .toggle {
+        background: none;
+        border: 0;
+        padding: 0;
+        margin-top: 2px;
+        color: var(--seal);
+        font-size: 12px;
+      }
+      .tl .card .toggle:hover {
+        text-decoration: underline;
+      }
+      .meta {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 6px;
+        margin-top: 6px;
+        font-size: 12px;
+        color: var(--muted);
+      }
+      .chip {
+        padding: 0 8px;
+        border-radius: 99px;
+        background: var(--paper-3);
+      }
+      .chip.fee {
+        background: none;
+        border: 1px solid var(--line-strong);
+      }
+      .chip.unk {
+        background: none;
+        color: var(--warn);
+        border: 1px dashed var(--warn);
+      }
+      .tl li.leg .rail::before {
+        background-image: linear-gradient(var(--c) 50%, transparent 50%);
+        background-size: 2px 7px;
+        opacity: 0.55;
+      }
+      .tl li.leg .note {
+        font: 13px var(--hand);
+        color: var(--muted);
+        padding: 4px 0;
+      }
+      .tl li.lunch .note {
+        margin: 6px 0;
+        padding: 4px 12px;
+        border: 1px dashed var(--line-strong);
+        border-radius: 8px;
+        font: 14px var(--hand);
+        color: var(--muted);
+      }
+      .tl li.lunch .dot {
+        margin-top: 12px;
+        width: 12px;
+        height: 12px;
+        border-radius: 50%;
+        background: var(--paper);
+        border: 2px solid var(--c);
+        position: relative;
+      }
+      .dropped {
+        margin: 8px 0 0 104px;
+        font-size: 13px;
+        color: var(--muted);
+      }
+      .dropped b {
+        color: var(--warn);
+        font-weight: 500;
+      }
+
+      .lower {
+        display: grid;
+        grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 16px;
+        margin-top: 10px;
+      }
+      .receipt {
+        background: var(--paper-2);
+        padding: 16px 18px 20px;
+        box-shadow: var(--shadow);
+        font-size: 14px;
+        -webkit-mask: conic-gradient(
+            from -45deg at bottom,
+            #0000,
+            #000 1deg 89deg,
+            #0000 90deg
+          )
+          50% / 14px 100%;
+      }
+      .receipt h4 {
+        margin: 0 0 8px;
+        font: 900 15px var(--serif);
+        text-align: center;
+        letter-spacing: 0.3em;
+      }
+      .receipt .sub {
+        text-align: center;
+        font: 12px var(--mono);
+        color: var(--muted);
+        margin-bottom: 10px;
+      }
+      .receipt .row {
+        display: flex;
+        gap: 8px;
+        padding: 3px 0;
+      }
+      .receipt .row::after {
+        content: none;
+      }
+      .receipt .row .dots {
+        flex: 1;
+        border-bottom: 1px dotted var(--line-strong);
+        margin-bottom: 6px;
+      }
+      .receipt .row b {
+        font: 600 14px var(--mono);
+      }
+      .receipt .total {
+        border-top: 1.5px dashed var(--line-strong);
+        margin-top: 6px;
+        padding-top: 8px;
+        font-weight: 700;
+      }
+      .receipt .total b {
+        font-size: 17px;
+        color: var(--seal);
+      }
+      .warns {
+        border-left: 3px solid var(--warn);
+        padding: 6px 0 6px 14px;
+        align-self: start;
+      }
+      .warns h4 {
+        margin: 0 0 4px;
+        font: 900 15px var(--serif);
+        color: var(--warn);
+      }
+      .warns p {
+        margin: 4px 0;
+        font-size: 14px;
+      }
+
+      /* ── map ────────────────────────────────── */
+      #map {
+        position: absolute;
+        inset: 0;
+        background: var(--paper-3);
+      }
+      #map .leaflet-tile-pane {
+        filter: var(--map-filter);
+      }
+      .map-ctl {
+        position: absolute;
+        z-index: 500;
+        left: 12px;
+        top: 12px;
+        right: 12px;
+        display: flex;
+        gap: 6px;
+        flex-wrap: wrap;
+        pointer-events: none;
+      }
+      .map-ctl button {
+        pointer-events: auto;
+        background: var(--paper-2);
+        border: 1px solid var(--line-strong);
+        border-radius: 99px;
+        padding: 3px 12px;
+        font-size: 13px;
+        box-shadow: var(--shadow);
+        display: inline-flex;
+        align-items: center;
+        gap: 6px;
+      }
+      .map-ctl button i {
+        width: 8px;
+        height: 8px;
+        border-radius: 50%;
+        background: var(--c, var(--ink));
+      }
+      .map-ctl button[aria-pressed="true"] {
+        background: var(--ink);
+        color: var(--paper);
+        border-color: var(--ink);
+      }
+      .mk {
+        width: 26px;
+        height: 26px;
+        border-radius: 50% 50% 50% 0;
+        transform: rotate(-45deg);
+        background: var(--c);
+        border: 2px solid #fff;
+        box-shadow: 0 3px 8px rgba(0, 0, 0, 0.35);
+        display: grid;
+        place-items: center;
+        transition: transform 0.15s;
+      }
+      .mk span {
+        transform: rotate(45deg);
+        color: #fff;
+        font: 600 11px var(--mono);
+      }
+      .mk.hl {
+        transform: rotate(-45deg) scale(1.3);
+      }
+      .leaflet-tooltip {
+        font: 13px var(--sans);
+        border-radius: 6px;
+      }
+      .leaflet-container {
+        font: 13px var(--sans);
+      }
+      .leaflet-control-attribution {
+        background: color-mix(
+          in srgb,
+          var(--paper-2) 80%,
+          transparent
+        ) !important;
+        color: var(--muted) !important;
+      }
+      .leaflet-control-attribution a {
+        color: var(--muted) !important;
+      }
+
+      @keyframes rise {
+        from {
+          opacity: 0;
+          transform: translateY(8px);
+        }
+      }
+      @keyframes pop {
+        from {
+          opacity: 0;
+          transform: translateY(4px) scale(0.98);
+        }
+      }
+      @keyframes blink {
+        50% {
+          opacity: 0;
+        }
+      }
+      @keyframes stamp {
+        from {
+          opacity: 0;
+          transform: rotate(-9deg) scale(2.2);
+        }
+      }
+      @media (prefers-reduced-motion: reduce) {
+        *,
+        *::before,
+        *::after {
+          animation: none !important;
+          transition: none !important;
+        }
+      }
+    </style>
+  </head>
+  <body data-view="chat">
+    <header>
+      <div class="seal" aria-hidden="true">旅</div>
+      <div class="brand"><h1>台灣旅遊行程助理</h1></div>
+      <div class="pills" id="pills">
+        <span class="pill"><i></i><span>連線中…</span></span>
+      </div>
+    </header>
+    <main>
+      <section id="chat" class="panel" aria-label="對話">
+        <div id="log" aria-live="polite"></div>
+        <div class="quick" id="quick"></div>
+        <form id="form">
+          <input
+            id="input"
+            autocomplete="off"
+            maxlength="500"
+            placeholder="例如：下週六從台北去台南玩兩天，喜歡古蹟"
+            aria-label="訊息"
+          />
+          <button id="send">送出</button>
+        </form>
+      </section>
+      <section id="plan" class="panel" aria-label="行程">
+        <div class="plan-inner" id="planInner"></div>
+      </section>
+      <section id="mapwrap" class="panel" aria-label="地圖">
+        <div id="map"></div>
+        <div class="map-ctl" id="mapctl"></div>
+      </section>
+    </main>
+    <nav class="tabs" role="tablist">
+      <button role="tab" data-v="chat" aria-selected="true">對話</button>
+      <button role="tab" data-v="plan" aria-selected="false">行程</button>
+      <button role="tab" data-v="map" aria-selected="false">地圖</button>
+    </nav>
+    <script>
+      const COLORS = [
+        "#c8361d",
+        "#1f6f5c",
+        "#2f4b8a",
+        "#b7791f",
+        "#8a3d6b",
+        "#2a7f9e",
+        "#6b7a2a",
+      ];
+      const NODE_LABEL = {
+        nlu: "理解需求",
+        plan: "排程",
+        info: "查景點",
+        transport: "查交通",
+        chitchat: "回覆",
+        confirm: "確認",
+      };
+      const CITIES = ["台北", "新北", "台中", "台南", "高雄", "花蓮"];
+      const WEEK = "日一二三四五六";
+      const COST_ORDER = ["交通", "門票", "餐飲", "住宿"];
+      const session = (() => {
+        // 每個瀏覽器分頁一個對話
+        try {
+          let s = sessionStorage.getItem("sid");
+          if (!s) {
+            s = crypto.randomUUID();
+            sessionStorage.setItem("sid", s);
+          }
+          return s;
+        } catch {
+          return crypto.randomUUID();
+        }
+      })();
+      const $ = (id) => document.getElementById(id);
+      const log = $("log"),
+        input = $("input"),
+        send = $("send"),
+        planInner = $("planInner");
+
+      function el(tag, cls, ...kids) {
+        // 所有文字都用 textContent／文字節點：伺服器資料不會被當成 HTML 執行
+        const e = document.createElement(tag);
+        if (cls) e.className = cls;
+        for (const k of kids)
+          if (k !== null && k !== undefined && k !== false) e.append(k);
+        return e;
+      }
+      const pad = (n) => String(n).padStart(2, "0");
+      const hhmm = (m) =>
+        m >= 1440
+          ? `隔天 ${pad(Math.floor(m / 60) - 24)}:${pad(m % 60)}`
+          : `${pad(Math.floor(m / 60))}:${pad(m % 60)}`;
+      const money = (n) => "NT$" + Number(n).toLocaleString("zh-TW");
+      function dayLabel(iso) {
+        const d = new Date(iso + "T00:00:00");
+        return isNaN(d)
+          ? iso
+          : `${d.getMonth() + 1}/${d.getDate()}（${WEEK[d.getDay()]}）`;
+      }
+
+      /* ── 分頁（手機） ── */
+      const tabs = [...document.querySelectorAll("nav.tabs button")];
+      function view(v) {
+        document.body.dataset.view = v;
+        tabs.forEach((t) => {
+          t.setAttribute("aria-selected", t.dataset.v === v);
+          if (t.dataset.v === v) t.querySelector(".badge")?.remove();
+        });
+        if (v === "map") setTimeout(() => map.invalidateSize(), 0);
+      }
+      tabs.forEach((t) => (t.onclick = () => view(t.dataset.v)));
+      function badge(v) {
+        const t = tabs.find((t) => t.dataset.v === v);
+        if (document.body.dataset.view !== v && !t.querySelector(".badge"))
+          t.append(el("span", "badge"));
+      }
+
+      /* ── 地圖 ── */
+      const map = L.map("map", { zoomControl: false }).setView(
+        [23.7, 120.95],
+        7,
+      );
+      L.control.zoom({ position: "bottomright" }).addTo(map);
+      L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+        maxZoom: 18,
+        attribution: "&copy; OpenStreetMap contributors",
+      }).addTo(map);
+      new ResizeObserver(() => map.invalidateSize()).observe($("map"));
+      const layer = L.layerGroup().addTo(map);
+      let markers = {},
+        dayFilter = null,
+        current = null;
+
+      function pinIcon(color, n) {
+        const d = el("div", "mk", el("span", "", String(n)));
+        d.style.setProperty("--c", color);
+        return L.divIcon({
+          html: d,
+          className: "",
+          iconSize: [26, 26],
+          iconAnchor: [13, 26],
+          tooltipAnchor: [0, -24],
+        });
+      }
+      function drawMap() {
+        layer.clearLayers();
+        markers = {};
+        const ctl = $("mapctl");
+        ctl.replaceChildren();
+        if (!current) return;
+        const bounds = [];
+        const filterBtn = (label, val, color) => {
+          const b = el("button", "", color ? el("i") : null, label);
+          b.type = "button";
+          b.setAttribute("aria-pressed", dayFilter === val);
+          if (color) b.style.setProperty("--c", color);
+          b.onclick = () => {
+            dayFilter = val;
+            drawMap();
+          };
+          ctl.append(b);
+        };
+        if (current.days.length > 1) {
+          filterBtn("全部", null);
+          current.days.forEach((_, i) =>
+            filterBtn(`第 ${i + 1} 天`, i, COLORS[i % COLORS.length]),
+          );
+        }
+        current.days.forEach((d, i) => {
+          if (dayFilter !== null && dayFilter !== i) return;
+          const color = COLORS[i % COLORS.length],
+            pts = [];
+          d.stops.forEach((s, j) => {
+            const p = [s.attraction.lat, s.attraction.lon];
+            pts.push(p);
+            bounds.push(p);
+            const m = L.marker(p, { icon: pinIcon(color, j + 1) })
+              .bindTooltip(`第 ${i + 1} 天 · ${j + 1}. ${s.attraction.name}`, {
+                direction: "top",
+              })
+              .addTo(layer);
+            m.on("mouseover", () => highlight(`${i}-${j}`, true));
+            m.on("mouseout", () => highlight(`${i}-${j}`, false));
+            m.on("click", () =>
+              document
+                .querySelector(`[data-key="${i}-${j}"]`)
+                ?.scrollIntoView({ behavior: "smooth", block: "center" }),
+            );
+            markers[`${i}-${j}`] = m;
+          });
+          if (pts.length > 1)
+            L.polyline(pts, {
+              color,
+              weight: 3,
+              opacity: 0.75,
+              dashArray: "6 6",
+            }).addTo(layer);
+        });
+        if (bounds.length)
+          map.fitBounds(bounds, { padding: [50, 50], maxZoom: 15 });
+      }
+      function highlight(key, on) {
+        document
+          .querySelector(`[data-key="${key}"]`)
+          ?.classList.toggle("hl", on);
+        markers[key]
+          ?.getElement()
+          ?.querySelector(".mk")
+          ?.classList.toggle("hl", on);
+      }
+      function focusStop(i, j) {
+        if (dayFilter !== null && dayFilter !== i) {
+          dayFilter = i;
+          drawMap();
+        }
+        const m = markers[`${i}-${j}`];
+        if (!m) return;
+        if (matchMedia("(max-width: 860px)").matches) view("map");
+        map.flyTo(m.getLatLng(), Math.max(map.getZoom(), 15), {
+          duration: 0.6,
+        });
+        m.openTooltip();
+      }
+
+      /* ── 行程 ── */
+      function renderEmpty() {
+        const svg = document.createElementNS(
+          "http://www.w3.org/2000/svg",
+          "svg",
+        );
+        svg.setAttribute("viewBox", "0 0 220 90");
+        svg.setAttribute("aria-hidden", "true");
+        const path = document.createElementNS(svg.namespaceURI, "path");
+        path.setAttribute(
+          "d",
+          "M10 70 C 50 10, 80 90, 120 45 S 190 20, 210 30",
+        );
+        Object.entries({
+          fill: "none",
+          stroke: "currentColor",
+          "stroke-width": "2.5",
+          "stroke-dasharray": "2 7",
+          "stroke-linecap": "round",
+        }).forEach(([k, v]) => path.setAttribute(k, v));
+        svg.append(path);
+        [
+          [10, 70],
+          [120, 45],
+          [210, 30],
+        ].forEach(([x, y], k) => {
+          const c = document.createElementNS(svg.namespaceURI, "circle");
+          c.setAttribute("cx", x);
+          c.setAttribute("cy", y);
+          c.setAttribute("r", k === 2 ? 7 : 5);
+          c.setAttribute("fill", k === 2 ? "var(--seal)" : "currentColor");
+          svg.append(c);
+        });
+        const cities = el(
+          "div",
+          "cities",
+          ...CITIES.map((c) => {
+            const b = el("button", "", c);
+            b.type = "button";
+            b.onclick = () => {
+              view("chat");
+              ask(`我想去${c}玩`);
+            };
+            return b;
+          }),
+        );
+        planInner.replaceChildren(
+          el(
+            "div",
+            "empty",
+            svg,
+            el("h2", "", "還沒有行程"),
+            el(
+              "p",
+              "",
+              "在左邊告訴我目的地、出發日和天數，或從這裡挑一個城市開始。",
+            ),
+            cities,
+          ),
+        );
+      }
+
+      function ticket(label, t) {
+        if (!t) return null;
+        const k = el(
+          "div",
+          "ticket",
+          el(
+            "div",
+            "top",
+            el(
+              "span",
+              "",
+              el("span", "tag", label),
+              `${t.mode}${t.train_type ? " " + t.train_type : ""}`,
+            ),
+            el("span", "", t.train_no ? `${t.train_no} 次` : ""),
+          ),
+          el(
+            "div",
+            "route",
+            el("div", "st", el("b", "", t.origin), el("span", "", t.depart)),
+            el("div", "line"),
+            el(
+              "div",
+              "st",
+              el("b", "", t.destination),
+              el("span", "", t.arrive),
+            ),
+          ),
+          el(
+            "div",
+            "bot",
+            el("span", "", `約 ${t.duration_min} 分鐘`),
+            el(
+              "span",
+              "",
+              t.price != null ? money(t.price) : "票價未知",
+              t.source === "estimate" ? el("span", "est", "（估計）") : null,
+            ),
+          ),
+        );
+        return k;
+      }
+
+      function stopCard(s, i, j) {
+        const a = s.attraction;
+        const meta = el(
+          "div",
+          "meta",
+          a.town ? el("span", "", a.town) : null,
+          ...(a.classes || []).slice(0, 2).map((c) => el("span", "chip", c)),
+          el(
+            "span",
+            "chip fee",
+            a.fee == null ? "門票未知" : a.fee === 0 ? "免費" : money(a.fee),
+          ),
+          a.rating ? el("span", "", `★ ${a.rating}`) : null,
+          s.hours_known !== false
+            ? null
+            : el("span", "chip unk", "營業時間為推估，請先確認"),
+        );
+        let desc = null,
+          toggle = null;
+        if (a.description) {
+          desc = el("p", "desc", a.description);
+          if (a.description.length > 50) {
+            // 長介紹：先顯示兩行，可以展開看全文
+            desc.classList.add("clamp");
+            toggle = el("button", "toggle", "展開介紹");
+            toggle.type = "button";
+            toggle.setAttribute("aria-expanded", "false");
+            toggle.onclick = (e) => {
+              e.stopPropagation(); // 展開文字時不要移動地圖
+              const open = desc.classList.toggle("clamp") === false;
+              toggle.textContent = open ? "收合" : "展開介紹";
+              toggle.setAttribute("aria-expanded", String(open));
+            };
+          }
+        }
+        const card = el(
+          "div",
+          "card",
+          el("h4", "", a.name),
+          desc,
+          toggle,
+          meta,
+        );
+        card.tabIndex = 0;
+        card.setAttribute("role", "button");
+        card.dataset.key = `${i}-${j}`;
+        card.title = "在地圖上顯示";
+        card.onclick = () => focusStop(i, j);
+        card.onkeydown = (e) => {
+          if ((e.key === "Enter" || e.key === " ") && e.target === card) {
+            e.preventDefault();
+            focusStop(i, j);
+          }
+        };
+        card.onmouseenter = () => highlight(`${i}-${j}`, true);
+        card.onmouseleave = () => highlight(`${i}-${j}`, false);
+        return card;
+      }
+
+      function renderDay(d, i) {
+        const color = COLORS[i % COLORS.length];
+        const ol = el("ol", "tl");
+        let n = 0;
+        const li = (cls, time, mid, body) => {
+          const x = el("li", cls, time, el("div", "rail", mid), body);
+          x.style.setProperty("--i", n++);
+          ol.append(x);
+        };
+        let lunchDone = !d.lunch;
+        d.stops.forEach((s, j) => {
+          if (!lunchDone && s.arrive >= d.lunch[0]) {
+            li(
+              "lunch",
+              el("div", "time", hhmm(d.lunch[0])),
+              el("span", "dot"),
+              el(
+                "div",
+                "note",
+                `午餐時間 ${hhmm(d.lunch[0])}–${hhmm(d.lunch[1])}`,
+              ),
+            );
+            lunchDone = true;
+          }
+          if (s.travel_min > 0)
+            li(
+              "leg",
+              el("div"),
+              null,
+              el(
+                "div",
+                "note",
+                `${j ? "移動" : "出發"}約 ${s.travel_min} 分鐘`,
+              ),
+            );
+          li(
+            "",
+            el("div", "time", hhmm(s.arrive), el("small", "", hhmm(s.depart))),
+            el("span", "pin", String(j + 1)),
+            stopCard(s, i, j),
+          );
+        });
+        if (!lunchDone)
+          li(
+            "lunch",
+            el("div", "time", hhmm(d.lunch[0])),
+            el("span", "dot"),
+            el(
+              "div",
+              "note",
+              `午餐時間 ${hhmm(d.lunch[0])}–${hhmm(d.lunch[1])}`,
+            ),
+          );
+
+        const showOnMap = el("button", "", "在地圖上看");
+        showOnMap.type = "button";
+        showOnMap.onclick = () => {
+          dayFilter = i;
+          drawMap();
+          if (matchMedia("(max-width: 860px)").matches) view("map");
+        };
+        const box = el(
+          "section",
+          "day",
+          el(
+            "div",
+            "day-h",
+            el("span", "n", `D${i + 1}`),
+            el("h3", "", `第 ${i + 1} 天`),
+            el("span", "d", dayLabel(d.date)),
+            showOnMap,
+          ),
+          ol,
+          d.dropped?.length
+            ? el(
+                "p",
+                "dropped",
+                el("b", "", "沒排進去："),
+                d.dropped.join("、"),
+              )
+            : null,
+        );
+        box.style.setProperty("--c", color);
+        return box;
+      }
+
+      function receipt(cost) {
+        const keys = Object.keys(cost || {});
+        if (!keys.length) return null;
+        const rows = [
+          ...COST_ORDER.filter((k) => k in cost),
+          ...keys.filter((k) => !COST_ORDER.includes(k) && k !== "總計"),
+        ].map((k) =>
+          el(
+            "div",
+            "row",
+            el("span", "", k),
+            el("span", "dots"),
+            el("b", "", money(cost[k])),
+          ),
+        );
+        const total = cost["總計"] ?? keys.reduce((s, k) => s + cost[k], 0);
+        return el(
+          "div",
+          "receipt",
+          el("h4", "", "花費估計"),
+          el("div", "sub", "每人 · 新台幣"),
+          ...rows,
+          el(
+            "div",
+            "row total",
+            el("span", "", "總計"),
+            el("span", "dots"),
+            el("b", "", money(total)),
+          ),
+        );
+      }
+
+      function showPlan(it, confirmed = false) {
+        current = it;
+        dayFilter = null;
+        drawMap();
+        if (!it) return renderEmpty();
+        const first = it.days[0]?.date,
+          last = it.days.at(-1)?.date;
+        const head = el(
+          "div",
+          "trip-head",
+          el(
+            "div",
+            "",
+            el("div", "eyebrow", `${it.days.length} DAYS · TAIWAN`),
+            el("h2", "", `${it.city}之旅`),
+            el(
+              "div",
+              "range",
+              first
+                ? first === last
+                  ? dayLabel(first)
+                  : `${dayLabel(first)} → ${dayLabel(last)}`
+                : "",
+            ),
+          ),
+        );
+        if (confirmed) head.append(el("div", "stamp", "已確認"));
+        const tix = [
+          ticket("去", it.outbound),
+          ticket("回", it.inbound),
+        ].filter(Boolean);
+        const warns = it.warnings?.length
+          ? el(
+              "div",
+              "warns",
+              el("h4", "", "注意事項"),
+              ...it.warnings.map((w) => el("p", "", w)),
+            )
+          : null;
+        const lower = [receipt(it.cost), warns].filter(Boolean);
+        planInner.replaceChildren(
+          head,
+          tix.length ? el("div", "tickets", ...tix) : "",
+          ...it.days.map(renderDay),
+          lower.length ? el("div", "lower", ...lower) : "",
+        );
+        $("plan").scrollTop = 0;
+        badge("plan");
+      }
+      function markConfirmed() {
+        if (current && !planInner.querySelector(".stamp"))
+          planInner
+            .querySelector(".trip-head")
+            ?.append(el("div", "stamp", "已確認"));
+      }
+
+      /* ── 對話 ── */
+      function scrollLog() {
+        log.scrollTop = log.scrollHeight;
+      }
+      function userMsg(text) {
+        log.append(el("div", "msg user", text));
+        scrollLog();
+      }
+      function botMsg(text = "", cls = "") {
+        const tx = el("div", "tx", text);
+        const m = el("div", "msg bot " + cls, el("div", "av", "旅"), tx);
+        log.append(m);
+        scrollLog();
+        return { m, tx };
+      }
+      function collapse({ m, tx }) {
+        if (tx.textContent.split("\n").length <= 9) return;
+        m.classList.add("clamp");
+        const b = el("button", "more", "展開全文");
+        b.type = "button";
+        b.onclick = () => {
+          const c = m.classList.toggle("clamp");
+          b.textContent = c ? "展開全文" : "收合";
+        };
+        m.append(b);
+      }
+      function quick(options) {
+        $("quick").replaceChildren(
+          ...options.map((o, i) => {
+            const b = el("button", "", o);
+            b.type = "button";
+            b.style.setProperty("--i", i);
+            b.onclick = () => ask(o);
+            return b;
+          }),
+        );
+      }
+
+      let wasWaiting = false;
+      async function ask(text) {
+        userMsg(text);
+        input.value = "";
+        send.disabled = true;
+        quick([]);
+        const steps = el("div", "steps");
+        log.append(steps);
+        scrollLog();
+        const step = (node) => {
+          steps.querySelector(".on")?.classList.remove("on");
+          if (steps.childElementCount) steps.append(el("span", "arr", "→"));
+          steps.append(el("span", "s on", NODE_LABEL[node] || node));
+          scrollLog();
+        };
+        step("nlu");
+        let bot = null,
+          buf = "",
+          seenFirst = false;
+        try {
+          const res = await fetch("/api/chat/stream", {
+            method: "POST",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify({ session_id: session, message: text }),
+          });
+          if (!res.ok) throw new Error(`HTTP ${res.status}`);
+          const reader = res.body.getReader(),
+            dec = new TextDecoder();
+          while (true) {
+            // SSE：事件之間以空行分隔，一次 read() 可能收到半個或好幾個事件
+            const { value, done } = await reader.read();
+            if (done) break;
+            buf += dec.decode(value, { stream: true });
+            let k;
+            while ((k = buf.indexOf("\n\n")) >= 0) {
+              const raw = buf.slice(0, k);
+              buf = buf.slice(k + 2);
+              const ev = JSON.parse(raw.replace(/^data: /, ""));
+              if (ev.type === "node") {
+                if (seenFirst || ev.node !== "nlu") step(ev.node);
+                seenFirst = true;
+              } else if (ev.type === "token") {
+                bot = bot || botMsg();
+                bot.tx.textContent += ev.text;
+                scrollLog();
+              } else if (ev.type === "done") {
+                steps.remove();
+                bot = bot || botMsg();
+                bot.tx.textContent = ev.reply; // 用最終版本取代串流文字
+                if (ev.waiting && ev.itinerary) {
+                  showPlan(ev.itinerary);
+                  collapse(bot);
+                  quick(["確認", "改成三天", "不要去夜市"]);
+                } else if (wasWaiting && /確認/.test(ev.reply)) markConfirmed();
+                wasWaiting = !!ev.waiting;
+                scrollLog();
+              } else if (ev.type === "error") {
+                steps.remove();
+                botMsg("發生錯誤：" + ev.message, "err");
+              }
+            }
+          }
+        } catch (e) {
+          steps.remove();
+          botMsg("連線失敗：" + e.message, "err");
+        }
+        send.disabled = false;
+        input.focus();
+      }
+
+      $("form").onsubmit = (e) => {
+        e.preventDefault();
+        const t = input.value.trim();
+        if (t && !send.disabled) ask(t);
+      };
+
+      function pill(ok, text, title) {
+        const p = el(
+          "span",
+          "pill " + (ok ? "ok" : "bad"),
+          el("i"),
+          el("span", "", text),
+        );
+        p.title = title || text;
+        return p;
+      }
+      fetch("/api/health")
+        .then((r) => r.json())
+        .then((h) => {
+          $("pills").replaceChildren(
+            pill(
+              h.llm.ok,
+              h.llm.ok ? `LLM · ${h.llm.model}` : "LLM 未就緒",
+              h.llm.ok ? h.llm.model : h.llm.detail,
+            ),
+            pill(
+              h.nlu_model,
+              h.nlu_model ? "NLU 模型就緒" : "NLU 模型尚未訓練",
+            ),
+            pill(
+              !h.missing_keys.length,
+              h.missing_keys.length ? "交通用估計值" : "即時交通資料",
+              h.missing_keys.length
+                ? "未設定 " + h.missing_keys.join("、")
+                : "",
+            ),
+          );
+        })
+        .catch(() => {
+          $("pills").replaceChildren(pill(false, "後端沒有回應"));
+        });
+
+      renderEmpty();
+      botMsg(
+        "你好！告訴我想去哪裡、哪天出發、玩幾天，我來幫你排行程。\n目前支援台北、新北、台中、台南、高雄、花蓮。",
+      );
+      quick([
+        "下週六從台北去台南玩兩天",
+        "台北到花蓮搭火車要多久",
+        "赤崁樓是什麼地方",
+      ]);
+    </script>
+  </body>
+</html>

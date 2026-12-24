@@ -1,0 +1,182 @@
+{
+ "places": [
+  {
+   "id": "ChIJexample_museum",
+   "displayName": {
+    "text": "範例博物館",
+    "languageCode": "zh-TW"
+   },
+   "formattedAddress": "台南市中西區範例路1號",
+   "location": {
+    "latitude": 22.9971,
+    "longitude": 120.2023
+   },
+   "rating": 4.5,
+   "userRatingCount": 1234,
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 2,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 2,
+       "hour": 17,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 3,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 3,
+       "hour": 17,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 4,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 4,
+       "hour": 17,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 5,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 17,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 6,
+       "hour": 17,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 0,
+       "hour": 9,
+       "minute": 0
+      },
+      "close": {
+       "day": 0,
+       "hour": 17,
+       "minute": 0
+      }
+     }
+    ],
+    "weekdayDescriptions": []
+   }
+  },
+  {
+   "id": "ChIJexample_nightmarket",
+   "displayName": {
+    "text": "範例夜市",
+    "languageCode": "zh-TW"
+   },
+   "formattedAddress": "台南市北區範例街",
+   "location": {
+    "latitude": 23.0107,
+    "longitude": 120.2065
+   },
+   "rating": 4.1,
+   "userRatingCount": 30210,
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 4,
+       "hour": 18,
+       "minute": 0
+      },
+      "close": {
+       "day": 5,
+       "hour": 1,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 6,
+       "hour": 18,
+       "minute": 0
+      },
+      "close": {
+       "day": 0,
+       "hour": 1,
+       "minute": 0
+      }
+     },
+     {
+      "open": {
+       "day": 0,
+       "hour": 18,
+       "minute": 0
+      },
+      "close": {
+       "day": 1,
+       "hour": 0,
+       "minute": 30
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ChIJexample_park",
+   "displayName": {
+    "text": "範例公園",
+    "languageCode": "zh-TW"
+   },
+   "location": {
+    "latitude": 22.99,
+    "longitude": 120.21
+   },
+   "regularOpeningHours": {
+    "periods": [
+     {
+      "open": {
+       "day": 0,
+       "hour": 0,
+       "minute": 0
+      }
+     }
+    ]
+   }
+  },
+  {
+   "id": "ChIJexample_temple",
+   "displayName": {
+    "text": "範例廟宇",
+    "languageCode": "zh-TW"
+   },
+   "location": {
+    "latitude": 22.995,
+    "longitude": 120.205
+   }
+  }
+ ]
+}

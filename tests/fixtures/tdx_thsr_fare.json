@@ -1,0 +1,44 @@
+[
+ {
+  "OriginStationID": "1000",
+  "OriginStationName": {
+   "Zh_tw": "台北",
+   "En": ""
+  },
+  "DestinationStationID": "1060",
+  "DestinationStationName": {
+   "Zh_tw": "台南",
+   "En": ""
+  },
+  "Direction": 0,
+  "Fares": [
+   {
+    "TicketType": 1,
+    "FareClass": 1,
+    "CabinClass": 2,
+    "Price": 2100
+   },
+   {
+    "TicketType": 1,
+    "FareClass": 3,
+    "CabinClass": 1,
+    "Price": 675
+   },
+   {
+    "TicketType": 1,
+    "FareClass": 1,
+    "CabinClass": 1,
+    "Price": 1350
+   },
+   {
+    "TicketType": 1,
+    "FareClass": 1,
+    "CabinClass": 3,
+    "Price": 1305
+   }
+  ],
+  "SrcUpdateTime": "2026-01-01T00:00:00+08:00",
+  "UpdateTime": "2026-01-01T00:00:00+08:00",
+  "VersionID": 1
+ }
+]

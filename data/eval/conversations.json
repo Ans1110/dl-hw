@@ -1,0 +1,41 @@
+[
+ {"name": "plan_tainan_full",
+  "turns": [
+   {"user": "我想去台南玩", "intent": "plan_trip", "contains": ["哪一天"], "waiting": false},
+   {"user": "下週六出發", "contains": ["幾天"], "waiting": false},
+   {"user": "兩天", "contains": ["第 1 天", "第 2 天", "要這樣排嗎"], "waiting": true},
+   {"user": "好，就這樣", "contains": ["確認了"], "waiting": false}]},
+ {"name": "plan_one_shot_with_origin",
+  "turns": [
+   {"user": "下週六想從台北去台南玩兩天一夜，喜歡古蹟", "intent": "plan_trip",
+    "contains": ["去程", "回程", "第 2 天"], "waiting": true}]},
+ {"name": "modify_days",
+  "turns": [
+   {"user": "12月5日去花蓮玩三天", "contains": ["第 3 天"], "waiting": true},
+   {"user": "太累了，改成兩天", "intent": "modify_plan", "contains": ["第 2 天"], "not_contains": ["第 3 天"], "waiting": true}]},
+ {"name": "must_visit",
+  "turns": [
+   {"user": "這週六去台南一日遊，一定要去赤崁樓", "contains": ["赤崁樓"], "waiting": true}]},
+ {"name": "avoid_spot",
+  "turns": [
+   {"user": "下週六去台南一天，想去赤崁樓和林百貨", "contains": ["赤崁樓"], "waiting": true},
+   {"user": "林百貨不想去了", "intent": "modify_plan", "not_contains": ["林百貨"], "waiting": true}]},
+ {"name": "unsupported_city",
+  "turns": [{"user": "下週六想去台東玩兩天", "contains": ["不支援"]}]},
+ {"name": "transport",
+  "turns": [{"user": "台北到台南搭高鐵要多久", "intent": "query_transport", "contains": ["高鐵", "分鐘"]},
+            {"user": "花蓮到台北的火車多少錢", "intent": "query_transport", "contains": ["台鐵", "元"]}]},
+ {"name": "info_grounded",
+  "turns": [{"user": "赤崁樓是什麼地方", "intent": "ask_info", "contains": ["赤崁樓"]},
+            {"user": "台中有什麼博物館推薦", "intent": "recommend", "contains": ["博物館"]}]},
+ {"name": "gate_out_of_kb",
+  "turns": [{"user": "台南有沒有滑雪場", "not_contains": ["滑雪場在"]}]},
+ {"name": "out_of_scope",
+  "turns": [{"user": "幫我寫一段Python程式", "intent": "out_of_scope", "contains": ["只能幫忙"]},
+            {"user": "今天美股漲還是跌", "intent": "out_of_scope", "contains": ["只能幫忙"]}]},
+ {"name": "chitchat",
+  "turns": [{"user": "你好", "intent": "chitchat", "not_contains": ["第 1 天"]},
+            {"user": "謝謝你", "intent": "chitchat"}]},
+ {"name": "confirm_without_plan",
+  "turns": [{"user": "好", "contains": ["沒有待確認"]}]}
+]

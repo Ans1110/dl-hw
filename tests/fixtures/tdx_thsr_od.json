@@ -1,0 +1,134 @@
+[
+ {
+  "TrainDate": "2026-12-05",
+  "DailyTrainInfo": {
+   "TrainNo": "0803",
+   "Direction": 0,
+   "StartingStationID": "0990",
+   "StartingStationName": {
+    "Zh_tw": "南港",
+    "En": ""
+   },
+   "EndingStationID": "1070",
+   "EndingStationName": {
+    "Zh_tw": "左營",
+    "En": ""
+   },
+   "Note": {
+    "Zh_tw": "",
+    "En": ""
+   },
+   "Overnight": false
+  },
+  "OriginStopTime": {
+   "StopSequence": 2,
+   "StationID": "1000",
+   "StationName": {
+    "Zh_tw": "台北",
+    "En": ""
+   },
+   "ArrivalTime": "09:21",
+   "DepartureTime": "09:21"
+  },
+  "DestinationStopTime": {
+   "StopSequence": 8,
+   "StationID": "1060",
+   "StationName": {
+    "Zh_tw": "台南",
+    "En": ""
+   },
+   "ArrivalTime": "11:05",
+   "DepartureTime": "11:05"
+  },
+  "UpdateTime": "2026-12-04T00:00:00+08:00",
+  "VersionID": 1
+ },
+ {
+  "TrainDate": "2026-12-05",
+  "DailyTrainInfo": {
+   "TrainNo": "0609",
+   "Direction": 0,
+   "StartingStationID": "0990",
+   "StartingStationName": {
+    "Zh_tw": "南港",
+    "En": ""
+   },
+   "EndingStationID": "1070",
+   "EndingStationName": {
+    "Zh_tw": "左營",
+    "En": ""
+   },
+   "Note": {
+    "Zh_tw": "",
+    "En": ""
+   },
+   "Overnight": false
+  },
+  "OriginStopTime": {
+   "StopSequence": 2,
+   "StationID": "1000",
+   "StationName": {
+    "Zh_tw": "台北",
+    "En": ""
+   },
+   "ArrivalTime": "08:46",
+   "DepartureTime": "08:46"
+  },
+  "DestinationStopTime": {
+   "StopSequence": 8,
+   "StationID": "1060",
+   "StationName": {
+    "Zh_tw": "台南",
+    "En": ""
+   },
+   "ArrivalTime": "10:31",
+   "DepartureTime": "10:31"
+  },
+  "UpdateTime": "2026-12-04T00:00:00+08:00",
+  "VersionID": 1
+ },
+ {
+  "TrainDate": "2026-12-05",
+  "DailyTrainInfo": {
+   "TrainNo": "0117",
+   "Direction": 0,
+   "StartingStationID": "0990",
+   "StartingStationName": {
+    "Zh_tw": "南港",
+    "En": ""
+   },
+   "EndingStationID": "1070",
+   "EndingStationName": {
+    "Zh_tw": "左營",
+    "En": ""
+   },
+   "Note": {
+    "Zh_tw": "",
+    "En": ""
+   },
+   "Overnight": false
+  },
+  "OriginStopTime": {
+   "StopSequence": 2,
+   "StationID": "1000",
+   "StationName": {
+    "Zh_tw": "台北",
+    "En": ""
+   },
+   "ArrivalTime": "10:10",
+   "DepartureTime": "10:10"
+  },
+  "DestinationStopTime": {
+   "StopSequence": 8,
+   "StationID": "1060",
+   "StationName": {
+    "Zh_tw": "台南",
+    "En": ""
+   },
+   "ArrivalTime": "11:56",
+   "DepartureTime": "11:56"
+  },
+  "UpdateTime": "2026-12-04T00:00:00+08:00",
+  "VersionID": 1
+ }
+]

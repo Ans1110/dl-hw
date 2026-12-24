@@ -1,0 +1,211 @@
+{
+ "UpdateTime": "2026-12-04T00:00:00+08:00",
+ "UpdateInterval": 86400,
+ "SrcUpdateTime": "2026-12-04T00:00:00+08:00",
+ "SrcUpdateInterval": 86400,
+ "AuthorityCode": "TRA",
+ "TrainDate": "2026-12-05",
+ "TrainTimetables": [
+  {
+   "TrainInfo": {
+    "TrainNo": "408",
+    "RouteID": "",
+    "Direction": 1,
+    "TrainTypeID": "",
+    "TrainTypeCode": "2",
+    "TrainTypeName": {
+     "Zh_tw": "自強(普悠瑪)",
+     "En": ""
+    },
+    "TripHeadSign": "",
+    "StartingStationID": "1000",
+    "StartingStationName": {
+     "Zh_tw": "臺北",
+     "En": ""
+    },
+    "EndingStationID": "7000",
+    "EndingStationName": {
+     "Zh_tw": "花蓮",
+     "En": ""
+    },
+    "SuspendedFlag": 0,
+    "Note": ""
+   },
+   "StopTimes": [
+    {
+     "StopSequence": 1,
+     "StationID": "1000",
+     "StationName": {
+      "Zh_tw": "臺北",
+      "En": ""
+     },
+     "ArrivalTime": "07:10",
+     "DepartureTime": "07:10",
+     "SuspendedFlag": 0
+    },
+    {
+     "StopSequence": 2,
+     "StationID": "7000",
+     "StationName": {
+      "Zh_tw": "花蓮",
+      "En": ""
+     },
+     "ArrivalTime": "09:21",
+     "DepartureTime": "09:21",
+     "SuspendedFlag": 0
+    }
+   ]
+  },
+  {
+   "TrainInfo": {
+    "TrainNo": "272",
+    "RouteID": "",
+    "Direction": 1,
+    "TrainTypeID": "",
+    "TrainTypeCode": "3",
+    "TrainTypeName": {
+     "Zh_tw": "自強(3000)",
+     "En": ""
+    },
+    "TripHeadSign": "",
+    "StartingStationID": "1000",
+    "StartingStationName": {
+     "Zh_tw": "臺北",
+     "En": ""
+    },
+    "EndingStationID": "7000",
+    "EndingStationName": {
+     "Zh_tw": "花蓮",
+     "En": ""
+    },
+    "SuspendedFlag": 0,
+    "Note": ""
+   },
+   "StopTimes": [
+    {
+     "StopSequence": 1,
+     "StationID": "1000",
+     "StationName": {
+      "Zh_tw": "臺北",
+      "En": ""
+     },
+     "ArrivalTime": "06:30",
+     "DepartureTime": "06:30",
+     "SuspendedFlag": 0
+    },
+    {
+     "StopSequence": 2,
+     "StationID": "7000",
+     "StationName": {
+      "Zh_tw": "花蓮",
+      "En": ""
+     },
+     "ArrivalTime": "08:47",
+     "DepartureTime": "08:47",
+     "SuspendedFlag": 0
+    }
+   ]
+  },
+  {
+   "TrainInfo": {
+    "TrainNo": "418",
+    "RouteID": "",
+    "Direction": 1,
+    "TrainTypeID": "",
+    "TrainTypeCode": "1",
+    "TrainTypeName": {
+     "Zh_tw": "自強(太魯閣)",
+     "En": ""
+    },
+    "TripHeadSign": "",
+    "StartingStationID": "1000",
+    "StartingStationName": {
+     "Zh_tw": "臺北",
+     "En": ""
+    },
+    "EndingStationID": "7000",
+    "EndingStationName": {
+     "Zh_tw": "花蓮",
+     "En": ""
+    },
+    "SuspendedFlag": 1,
+    "Note": ""
+   },
+   "StopTimes": [
+    {
+     "StopSequence": 1,
+     "StationID": "1000",
+     "StationName": {
+      "Zh_tw": "臺北",
+      "En": ""
+     },
+     "ArrivalTime": "08:00",
+     "DepartureTime": "08:00",
+     "SuspendedFlag": 0
+    },
+    {
+     "StopSequence": 2,
+     "StationID": "7000",
+     "StationName": {
+      "Zh_tw": "花蓮",
+      "En": ""
+     },
+     "ArrivalTime": "10:05",
+     "DepartureTime": "10:05",
+     "SuspendedFlag": 0
+    }
+   ]
+  },
+  {
+   "TrainInfo": {
+    "TrainNo": "4128",
+    "RouteID": "",
+    "Direction": 1,
+    "TrainTypeID": "",
+    "TrainTypeCode": "6",
+    "TrainTypeName": {
+     "Zh_tw": "區間快",
+     "En": ""
+    },
+    "TripHeadSign": "",
+    "StartingStationID": "1000",
+    "StartingStationName": {
+     "Zh_tw": "臺北",
+     "En": ""
+    },
+    "EndingStationID": "7000",
+    "EndingStationName": {
+     "Zh_tw": "花蓮",
+     "En": ""
+    },
+    "SuspendedFlag": 0,
+    "Note": ""
+   },
+   "StopTimes": [
+    {
+     "StopSequence": 1,
+     "StationID": "1000",
+     "StationName": {
+      "Zh_tw": "臺北",
+      "En": ""
+     },
+     "ArrivalTime": "22:50",
+     "DepartureTime": "22:50",
+     "SuspendedFlag": 0
+    },
+    {
+     "StopSequence": 2,
+     "StationID": "7000",
+     "StationName": {
+      "Zh_tw": "花蓮",
+      "En": ""
+     },
+     "ArrivalTime": "01:58",
+     "DepartureTime": "01:58",
+     "SuspendedFlag": 0
+    }
+   ]
+  }
+ ],
+ "Count": 4
+}

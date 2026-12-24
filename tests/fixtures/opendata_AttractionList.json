@@ -1,0 +1,544 @@
+{
+ "UpdateTime": "2026-11-13T02:30:03+08:00",
+ "Attractions": [
+  {
+   "AttractionID": "Attraction_345040000G_000001",
+   "AttractionName": "太平山國家森林遊樂區",
+   "AlternateNames": [],
+   "Description": "蹦蹦車、溫泉、高山湖泊、巨木森林與國寶山毛櫸，鋪成了太平山國家森林遊樂區超過百年歷史的綿長軌跡。  太平山舊稱「眠腦」，是泰雅族語「鬱鬱蒼蒼」之意。1914年，日本人先做了資源調查，1915年決議開發。《台灣日日新報》在1936年7月28日報導：「太平山之名乃由現在事務所轉移前，當時主任技師中里氏，",
+   "PositionLat": 24.5574676798311,
+   "PositionLon": 121.49949962026885,
+   "Geometry": null,
+   "AttractionClasses": [
+    16
+   ],
+   "PostalAddress": {
+    "City": "宜蘭縣",
+    "CityCode": "10002",
+    "Town": "大同鄉",
+    "TownCode": "10002110",
+    "ZipCode": "267",
+    "StreetAddress": "太平巷58之1號"
+   },
+   "Telephones": [
+    {
+     "Tel": "(03)9770766"
+    }
+   ],
+   "Images": [
+    {
+     "Name": "翠峰湖日出",
+     "Description": "照片提供｜宜蘭分署",
+     "URL": "https://recreation.forest.gov.tw/Files/Forest/RA/photo/album/0100001/01_%E5%A4%AA%E5%B9%B3%E5%B1%B1%E5%9C%8B%E5%AE%B6%E6%A3%AE%E6%9E%97%E9%81%8A%E6%A8%82%E5%8D%80.jpg",
+     "Width": null,
+     "Height": null,
+     "Keywords": []
+    }
+   ],
+   "Organizations": [],
+   "ServiceTimeInfo": "",
+   "TrafficInfo": "［開車前往］從台北出發（經宜蘭交流道）：台北→國道5號→宜蘭(交流道)→省道台7線→省道台7甲線(3.7K)→宜專1線→土場→鳩之澤→太平山。［開車前往］從台北出發（經羅東交流道）：台北→國道5號→羅東(交流道)→省道台7丙線→省道台7線→省道台7甲線(3.7K)→宜專1線→土場→鳩之澤→太平山。［開車前往］從台北出發（經省道台9線(北宜公路)）：台北→省道台9線(北宜公路)→頭城鎮→宜蘭市→省道台7線→省道台7甲線(3.7K)→宜專1線→土場→鳩之澤→太平山［開車前往］從基隆出發：基隆→省道台2線(濱海公路) →壯圍→省道台7線→省道台7甲線(3.7K)→宜專1線→土場→鳩之澤→太平山。［開車前往］從桃園出發：桃園→大溪→省道台7線(北橫公路)→省道台7甲線(3.7K)→宜專1線→土場→鳩之澤→太平山。［開車前往］從花蓮出發：花蓮→省道台9線(蘇花公路)→省道台7丙線→省道台7線→省道台7甲線(3.7K)→宜專1線→土場→鳩之澤→太平山。［大眾運輸］搭乘國光客運：每日行駛(平日:1750 假日:1750A)。旅程時間：約2時30分鐘。電話：宜蘭站03-9384171、羅東站03-9567505。網址：http://www.kingbus.com.tw。購票方式：國光客運臨櫃購票、網路購票及三大超商(7-11、全家及萊爾富)購票。預定當日起15天內車票(含回程訂位) ◎去程(發車時間)：宜蘭07:40、羅東08:00(宜蘭+20分鐘為羅東發車時間) ；抵達太平山10:30。 ◎回程(發車時間)：太平山14:30；鳩之澤16:10，抵達羅東17:30、宜蘭17:50。［大眾運輸］搭乘觀光局台灣觀光巴士：搭乘觀光局台灣觀巴-宜蘭太平山自然之旅一日遊，四人即可成行（提供英、日外語導覽） https://www.taiwantourbus.com.tw/C/tour/tw/yilan-taipingshan-nature-tour［大眾運輸］參加太平山策略聯盟夥伴套裝行程：太平山國家森林遊樂區生態旅遊策略聯盟夥伴，有4家旅行社夥伴，可提供接駁及套裝行程。說明網址：http://goo.gl/BP1YdE",
+   "ParkingInfo": "大型車：100元。小型車：100元。機車：20元。",
+   "Facilities": [],
+   "ServiceStatus": 1,
+   "IsPublicAccess": 1,
+   "IsAccessibleForFree": null,
+   "FeeInfo": "",
+   "PaymentMethods": [],
+   "LocatedCities": [],
+   "WebsiteURL": "https://recreation.forest.gov.tw/Forest/RA?typ_id=0100001",
+   "ReservationURLs": [
+    "https://forestpass.welcometw.com/tour/listAll?category=p8b"
+   ],
+   "MapURLs": [],
+   "SameAsURLs": [],
+   "SocialMediaURLs": [
+    {
+     "Name": "太平山國家森林遊樂區",
+     "Description": null,
+     "URL": "https://www.facebook.com/tps100.forest",
+     "Keywords": [],
+     "Tags": []
+    },
+    {
+     "Name": "太平山國家森林遊樂區",
+     "Description": null,
+     "URL": "https://www.instagram.com/taipingshan100/",
+     "Keywords": [],
+     "Tags": []
+    },
+    {
+     "Name": "雲煙森林畫太平－太平山國家森林遊樂區",
+     "Description": null,
+     "URL": "https://youtu.be/MzUk6FJKQYE",
+     "Keywords": [],
+     "Tags": []
+    }
+   ],
+   "VisitDuration": null,
+   "AssetsClass": null,
+   "SubAttractions": [],
+   "PartOfAttraction": null,
+   "Tags": [
+    "賞楓",
+    "雲海",
+    "檜木原始林",
+    "溫泉",
+    "台灣山毛櫸",
+    "太平山俱樂部",
+    "翠峰湖",
+    "太平山",
+    "蹦蹦車"
+   ],
+   "Remarks": "",
+   "UpdateTime": "2026-11-13T00:20:32+08:00"
+  },
+  {
+   "AttractionID": "Attraction_345040000G_000002",
+   "AttractionName": "滿月圓國家森林遊樂區",
+   "AlternateNames": [],
+   "Description": "在三峽大豹溪的上游，一條叫做蚋子溪的支流上，座落著一個擁有瀑布、生態與楓紅的美麗小天地：滿月圓國家森林遊樂區。  距離三峽市區約40分鐘的滿月圓國家森林遊樂區，海拔在300至1700公尺之間，終年潮濕涼爽，孕育了豐富的蕨類生態，連對環境要求高的「團扇蕨」都可以找到。過去這裡曾有小規模的伐木，今日整齊",
+   "PositionLat": 24.830781104172626,
+   "PositionLon": 121.44458529554898,
+   "Geometry": null,
+   "AttractionClasses": [
+    16
+   ],
+   "PostalAddress": {
+    "City": "新北市",
+    "CityCode": "65000",
+    "Town": "三峽區",
+    "TownCode": "65000090",
+    "ZipCode": "237",
+    "StreetAddress": "有木里有木174-1號"
+   },
+   "Telephones": [
+    {
+     "Tel": "(02)26720004"
+    }
+   ],
+   "Images": [
+    {
+     "Name": "滿月圓國家森林遊樂區蝴蝶",
+     "Description": "照片提供｜新竹分署",
+     "URL": "https://recreation.forest.gov.tw/Files/Forest/RA/photo/album/0200001/DSCN1261.jpg",
+     "Width": null,
+     "Height": null,
+     "Keywords": []
+    }
+   ],
+   "Organizations": [],
+   "ServiceTimeInfo": "",
+   "TrafficInfo": "［開車前往］路線一：國道3號→三鶯交流道→縣道110線→三峽→省道台3線→大埔→左岔路往省道台7乙線→湊合→插角→有木里方向→樂樂谷→滿月圓國家森林遊樂區(共4個停車場，第1號為小型停車場38格、第2號為大小型車停車場(具807公車候車亭)，大型停車格10格，小型停車格29格，第3號為小型車兩層停車場，上層為28個格、下層為20格，第4號為小型車及機車停車場，16格小型停車格)。［大眾運輸］搭乘客運：自三峽搭乘臺北客運【807】三峽--滿月圓: 平日『三峽一站發車時間』05:20、07:00、09:30、12:00、15:00、17:30。        『滿月圓發車時間』06:05、07:45、10:15、12:45、15:45、18:10。例假日『三峽一站發車時間』06:00、08:30、11:00、14:30、17:30。            『滿月圓發車時間』06:45、09:10、11:45、15:15、18:10。臺北客運三峽一站電話02-26711914，往滿月圓第2停車場，下車沿蚋仔溪生態步道步行約30分鐘即可到達售票站。",
+   "ParkingInfo": "大型車：100元，按次收費，每次新台幣100元。115年9月1日開始正式收費。小型車：100元，按次收費，每次新台幣100元。115年9月1日開始正式收費。",
+   "Facilities": [],
+   "ServiceStatus": 1,
+   "IsPublicAccess": 1,
+   "IsAccessibleForFree": null,
+   "FeeInfo": "",
+   "PaymentMethods": [],
+   "LocatedCities": [],
+   "WebsiteURL": "https://recreation.forest.gov.tw/Forest/RA?typ_id=0200001",
+   "ReservationURLs": [
+    "https://forestpass.welcometw.com/tour/listAll?category=r6G"
+   ],
+   "MapURLs": [],
+   "SameAsURLs": [],
+   "SocialMediaURLs": [
+    {
+     "Name": "滿月圓國家森林遊樂區",
+     "Description": null,
+     "URL": "https://www.facebook.com/ManyueyuanNationalForest/",
+     "Keywords": [],
+     "Tags": []
+    },
+    {
+     "Name": "滿月圓國家森林遊樂區",
+     "Description": null,
+     "URL": "https://www.instagram.com/manyueyuanforest?igsh=dTBsOTdhc3kydTVo&utm_source=qr",
+     "Keywords": [],
+     "Tags": []
+    },
+    {
+     "Name": "滿月圓國家森林遊樂區",
+     "Description": null,
+     "URL": "https://youtu.be/g-xpb0Y1kYY",
+     "Keywords": [],
+     "Tags": []
+    }
+   ],
+   "VisitDuration": null,
+   "AssetsClass": null,
+   "SubAttractions": [],
+   "PartOfAttraction": null,
+   "Tags": [
+    "國家森林遊樂區",
+    "瀑布",
+    "登山",
+    "賞蝶",
+    "賞蛙",
+    "賞鳥",
+    "賞楓",
+    "陰離子",
+    "溪流",
+    "森林浴"
+   ],
+   "Remarks": "",
+   "UpdateTime": "2026-11-13T00:20:32+08:00"
+  },
+  {
+   "AttractionID": "Attraction_376420000A_000367",
+   "AttractionName": "太平山國家森林遊樂區",
+   "AlternateNames": [],
+   "Description": "太平山國家森林遊樂區，預計自115年3月3日起至115年4月30日止局部休園，該期間機械遊樂設施 蹦蹦車、山地軌道、橋梁暫時停止營運。",
+   "PositionLat": 24.55703,
+   "PositionLon": 121.49996,
+   "Geometry": null,
+   "AttractionClasses": [
+    2,
+    11,
+    12
+   ],
+   "PostalAddress": {
+    "City": "宜蘭縣",
+    "CityCode": "10002",
+    "Town": "大同鄉",
+    "TownCode": "10002110",
+    "ZipCode": "267",
+    "StreetAddress": "太平村太平巷58-1號"
+   },
+   "Telephones": [
+    {
+     "Tel": "(03)9809806"
+    }
+   ],
+   "Images": [
+    {
+     "Name": "太平山國家森林遊樂區",
+     "Description": null,
+     "URL": "https://travel.yilan.gov.tw/_api/content/images/attractions/27047/640x480_attractions-image-csyrifvhtugyq8larciwzg.jpg",
+     "Width": null,
+     "Height": null,
+     "Keywords": []
+    }
+   ],
+   "Organizations": [],
+   "ServiceTimeInfo": "",
+   "TrafficInfo": "",
+   "ParkingInfo": "",
+   "Facilities": [],
+   "ServiceStatus": 1,
+   "IsPublicAccess": 1,
+   "IsAccessibleForFree": null,
+   "FeeInfo": "",
+   "PaymentMethods": [],
+   "LocatedCities": [],
+   "WebsiteURL": "",
+   "ReservationURLs": [],
+   "MapURLs": [],
+   "SameAsURLs": [],
+   "SocialMediaURLs": [],
+   "VisitDuration": null,
+   "AssetsClass": null,
+   "SubAttractions": [],
+   "PartOfAttraction": null,
+   "Tags": [],
+   "Remarks": "",
+   "UpdateTime": "2026-09-21T16:37:49+08:00"
+  },
+  {
+   "AttractionID": "Attraction_376550000A_003128",
+   "AttractionName": "太魯閣國家公園",
+   "AlternateNames": [],
+   "Description": "立霧溪切穿厚層大理岩，造就太魯閣國家公園極具識別性的峽谷地貌。這座國家公園橫跨高山與深谷，保存完整的自然生態體系，展現板塊運動留下的地質軌跡。園區範疇涵蓋中高海拔山岳與溪谷，是觀察造山運動與河川侵蝕作用的地質教室。",
+   "PositionLat": 24.19392,
+   "PositionLon": 121.49067,
+   "Geometry": null,
+   "AttractionClasses": [
+    7,
+    12
+   ],
+   "PostalAddress": {
+    "City": "花蓮縣",
+    "CityCode": "10015",
+    "Town": "秀林鄉",
+    "TownCode": "10015110",
+    "ZipCode": "972",
+    "StreetAddress": "富世村291號"
+   },
+   "Telephones": [
+    {
+     "Tel": "(03)8621100"
+    }
+   ],
+   "Images": [
+    {
+     "Name": "太魯閣國家公園",
+     "Description": null,
+     "URL": "https://hualien.travel/_api/content/images/attractions/1154/640x480_attractions-image-e9jhstjx10qwqpw0tzmnsa.jpg",
+     "Width": null,
+     "Height": null,
+     "Keywords": []
+    }
+   ],
+   "Organizations": [],
+   "ServiceTimeInfo": "",
+   "TrafficInfo": "",
+   "ParkingInfo": "",
+   "Facilities": [],
+   "ServiceStatus": 3,
+   "IsPublicAccess": 1,
+   "IsAccessibleForFree": null,
+   "FeeInfo": "",
+   "PaymentMethods": [],
+   "LocatedCities": [],
+   "WebsiteURL": "",
+   "ReservationURLs": [],
+   "MapURLs": [],
+   "SameAsURLs": [],
+   "SocialMediaURLs": [],
+   "VisitDuration": null,
+   "AssetsClass": null,
+   "SubAttractions": [],
+   "PartOfAttraction": null,
+   "Tags": [],
+   "Remarks": "",
+   "UpdateTime": "2026-08-06T14:59:12+08:00"
+  },
+  {
+   "AttractionID": "Attraction_379000000A_000019",
+   "AttractionName": "國立故宮博物院",
+   "AlternateNames": [],
+   "Description": "國立故宮博物院於1965年在外雙溪落成，中國宮殿式的建築，一至三樓為展覽陳列空間，四樓為休憩茶座「三希堂」。藏有全世界最多的中華藝術寶藏，收藏品主要承襲自宋、元、明、清四朝，幾乎涵蓋了整部五千年的中國歷史，數量近70萬件，使國立故宮博物院擁有「中華文化寶庫」的美名。故宮博物院內有兩種故宮三寶，一為藝",
+   "PositionLat": 25.10236,
+   "PositionLon": 121.54849,
+   "Geometry": null,
+   "AttractionClasses": [
+    1,
+    3,
+    12,
+    25
+   ],
+   "PostalAddress": {
+    "City": "臺北市",
+    "CityCode": "63000",
+    "Town": "士林區",
+    "TownCode": "63000110",
+    "ZipCode": "111",
+    "StreetAddress": null
+   },
+   "Telephones": [
+    {
+     "Tel": "(02)28812021"
+    }
+   ],
+   "Images": [
+    {
+     "Name": "故宮博物院正館是棟很有氣勢的建築",
+     "Description": null,
+     "URL": "https://www.travel.taipei/content/images/attractions/221739/640x480_attractions-image-hrvtkvaowueb7-w8--qy9g.jpg",
+     "Width": null,
+     "Height": null,
+     "Keywords": []
+    }
+   ],
+   "Organizations": [],
+   "ServiceTimeInfo": "",
+   "TrafficInfo": "",
+   "ParkingInfo": "",
+   "Facilities": [],
+   "ServiceStatus": 1,
+   "IsPublicAccess": 1,
+   "IsAccessibleForFree": null,
+   "FeeInfo": "",
+   "PaymentMethods": [],
+   "LocatedCities": [],
+   "WebsiteURL": "",
+   "ReservationURLs": [],
+   "MapURLs": [],
+   "SameAsURLs": [],
+   "SocialMediaURLs": [],
+   "VisitDuration": null,
+   "AssetsClass": null,
+   "SubAttractions": [],
+   "PartOfAttraction": null,
+   "Tags": [],
+   "Remarks": "",
+   "UpdateTime": "2026-05-20T11:55:06+08:00"
+  },
+  {
+   "AttractionID": "Attraction_382000000A_109649",
+   "AttractionName": "滿月圓國家森林遊樂區",
+   "AlternateNames": [],
+   "Description": "滿月圓國家森林遊樂區總面積達1573公頃，海拔約為300至1728公尺之間，四周為滿月圓山、熊空南山、北插天山、拉卡山、東眼山等山環繞。園區內有蚋仔溪流經，河谷地形陡峭而地勢落差大，乃形成許多瀑布景觀，固有「瀑布天堂」之稱。",
+   "PositionLat": 24.83043,
+   "PositionLon": 121.4447,
+   "Geometry": null,
+   "AttractionClasses": [
+    18
+   ],
+   "PostalAddress": {
+    "City": "新北市",
+    "CityCode": "65000",
+    "Town": "三峽區",
+    "TownCode": "65000090",
+    "ZipCode": "237",
+    "StreetAddress": "有木里174-1號"
+   },
+   "Telephones": [
+    {
+     "Tel": "(02)26720004"
+    }
+   ],
+   "Images": [
+    {
+     "Name": "滿月圓國家森林遊樂區",
+     "Description": null,
+     "URL": "https://newtaipei.travel/image/278/640x480",
+     "Width": null,
+     "Height": null,
+     "Keywords": []
+    }
+   ],
+   "Organizations": [],
+   "ServiceTimeInfo": "",
+   "TrafficInfo": "",
+   "ParkingInfo": "",
+   "Facilities": [],
+   "ServiceStatus": 1,
+   "IsPublicAccess": 1,
+   "IsAccessibleForFree": null,
+   "FeeInfo": "",
+   "PaymentMethods": [],
+   "LocatedCities": [],
+   "WebsiteURL": "",
+   "ReservationURLs": [],
+   "MapURLs": [],
+   "SameAsURLs": [],
+   "SocialMediaURLs": [],
+   "VisitDuration": null,
+   "AssetsClass": null,
+   "SubAttractions": [],
+   "PartOfAttraction": null,
+   "Tags": [],
+   "Remarks": "",
+   "UpdateTime": "2025-03-07T05:49:40+08:00"
+  },
+  {
+   "AttractionID": "Attraction_395000000A_000671",
+   "AttractionName": "安平古堡",
+   "AlternateNames": [],
+   "Description": "17世紀初荷蘭人以軍商結合的隊伍，於1624年占領今日安平，並建熱蘭遮堡為其防禦要塞，全部工程完成於1634年。1662年鄭成功取荷蘭城後，改稱安平鎮，改內城為內府，臺人因此稱其為王城。清領時代，因台江內海逐漸淤積陸浮而失去其重要性，加上清兵破壞熱蘭遮堡建億載金城，故日漸荒廢。日治後重建，二戰後乃稱",
+   "PositionLat": 23.00092,
+   "PositionLon": 120.16062,
+   "Geometry": null,
+   "AttractionClasses": [
+    3
+   ],
+   "PostalAddress": {
+    "City": "臺南市",
+    "CityCode": "67000",
+    "Town": "安平區",
+    "TownCode": "67000360",
+    "ZipCode": "708",
+    "StreetAddress": "國勝路82號"
+   },
+   "Telephones": [
+    {
+     "Tel": "(06)2267348"
+    }
+   ],
+   "Images": [
+    {
+     "Name": "安平古堡",
+     "Description": null,
+     "URL": "https://www.twtainan.net/image/17447/640x480",
+     "Width": null,
+     "Height": null,
+     "Keywords": []
+    }
+   ],
+   "Organizations": [],
+   "ServiceTimeInfo": "",
+   "TrafficInfo": "",
+   "ParkingInfo": "",
+   "Facilities": [],
+   "ServiceStatus": 1,
+   "IsPublicAccess": 1,
+   "IsAccessibleForFree": null,
+   "FeeInfo": "",
+   "PaymentMethods": [],
+   "LocatedCities": [],
+   "WebsiteURL": "",
+   "ReservationURLs": [],
+   "MapURLs": [],
+   "SameAsURLs": [],
+   "SocialMediaURLs": [],
+   "VisitDuration": null,
+   "AssetsClass": null,
+   "SubAttractions": [],
+   "PartOfAttraction": null,
+   "Tags": [],
+   "Remarks": "",
+   "UpdateTime": "2025-02-08T11:12:24+08:00"
+  },
+  {
+   "AttractionID": "Attraction_395000000A_000674",
+   "AttractionName": "赤崁樓",
+   "AlternateNames": [],
+   "Description": "赤崁樓可說是台南中西區內最主要的古蹟建築，與安平的安平古堡是台南的兩大明星，1652年荷蘭人在此建立普羅民遮堡，至此奠定了台南行政商業中心的位置，歷經300多年來幾經整修改建，始有現今的樣貌，內有海神廟、文昌閣及蓬壺書院，外圍草皮上立著國姓爺受降的雕像，總是讓國內外遊客仔細端詳，遙想著當年國姓爺的英",
+   "PositionLat": 22.99722,
+   "PositionLon": 120.20242,
+   "Geometry": null,
+   "AttractionClasses": [
+    3
+   ],
+   "PostalAddress": {
+    "City": "臺南市",
+    "CityCode": "67000",
+    "Town": "中西區",
+    "TownCode": "67000370",
+    "ZipCode": "700",
+    "StreetAddress": "民族路二段212號"
+   },
+   "Telephones": [
+    {
+     "Tel": "(06)2205647"
+    }
+   ],
+   "Images": [
+    {
+     "Name": "赤崁樓",
+     "Description": null,
+     "URL": "https://www.twtainan.net/image/13949/640x480",
+     "Width": null,
+     "Height": null,
+     "Keywords": []
+    }
+   ],
+   "Organizations": [],
+   "ServiceTimeInfo": "",
+   "TrafficInfo": "",
+   "ParkingInfo": "",
+   "Facilities": [],
+   "ServiceStatus": 1,
+   "IsPublicAccess": 1,
+   "IsAccessibleForFree": null,
+   "FeeInfo": "",
+   "PaymentMethods": [],
+   "LocatedCities": [],
+   "WebsiteURL": "",
+   "ReservationURLs": [],
+   "MapURLs": [],
+   "SameAsURLs": [],
+   "SocialMediaURLs": [],
+   "VisitDuration": null,
+   "AssetsClass": null,
+   "SubAttractions": [],
+   "PartOfAttraction": null,
+   "Tags": [],
+   "Remarks": "",
+   "UpdateTime": "2025-10-31T16:46:33+08:00"
+  }
+ ]
+}

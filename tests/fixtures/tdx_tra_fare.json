@@ -1,0 +1,61 @@
+{
+ "UpdateTime": "2026-01-01T00:00:00+08:00",
+ "UpdateInterval": 86400,
+ "SrcUpdateTime": "",
+ "SrcUpdateInterval": -1,
+ "AuthorityCode": "TRA",
+ "EffectiveDate": "2026-01-01",
+ "ExpireDate": "",
+ "SrcVersion": "1",
+ "ODFares": [
+  {
+   "OriginStationID": "1000",
+   "OriginStationName": {
+    "Zh_tw": "臺北"
+   },
+   "DestinationStationID": "7000",
+   "DestinationStationName": {
+    "Zh_tw": "花蓮"
+   },
+   "Direction": 1,
+   "TrainType": 3,
+   "Fares": [
+    {
+     "TicketType": 1,
+     "FareClass": 3,
+     "CabinClass": 1,
+     "Price": 220
+    },
+    {
+     "TicketType": 1,
+     "FareClass": 1,
+     "CabinClass": 1,
+     "Price": 440
+    }
+   ],
+   "TravelDistance": 171.4
+  },
+  {
+   "OriginStationID": "1000",
+   "OriginStationName": {
+    "Zh_tw": "臺北"
+   },
+   "DestinationStationID": "7000",
+   "DestinationStationName": {
+    "Zh_tw": "花蓮"
+   },
+   "Direction": 1,
+   "TrainType": 6,
+   "Fares": [
+    {
+     "TicketType": 1,
+     "FareClass": 1,
+     "CabinClass": 1,
+     "Price": 283
+    }
+   ],
+   "TravelDistance": 171.4
+  }
+ ],
+ "Count": 2
+}

@@ -1,0 +1,23 @@
+[
+ {
+  "place_id": 234655545,
+  "licence": "Data © OpenStreetMap contributors, ODbL 1.0. http://osm.org/copyright",
+  "osm_type": "way",
+  "osm_id": 158995081,
+  "lat": "22.9972744",
+  "lon": "120.2027032",
+  "category": "leisure",
+  "type": "park",
+  "place_rank": 24,
+  "importance": 0.4352756649539807,
+  "addresstype": "park",
+  "name": "赤崁樓",
+  "display_name": "赤崁樓, 212, 赤嵌里, 中西區, 大港寮, 臺南市, 700, 臺灣",
+  "boundingbox": [
+   "22.9968279",
+   "22.9979618",
+   "120.2021660",
+   "120.2032483"
+  ]
+ }
+]

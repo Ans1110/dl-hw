@@ -1,0 +1,45 @@
+[project]
+name = "travel-assistant"
+version = "0.1.0"
+description = "台灣旅遊行程助理（本機模型版）"
+requires-python = ">=3.12"
+dependencies = [
+    "fastapi>=0.115",
+    "uvicorn>=0.32",
+    "httpx>=0.28",
+    "pydantic>=2.9",
+    "pydantic-settings>=2.6",
+    "langchain-core>=1.0",
+    "langchain-ollama>=1.0",
+    "langgraph>=1.0",
+    "opencc-python-reimplemented>=0.1.7",
+    "numpy>=2.0",
+    "torch>=2.5",
+    "transformers>=4.57",
+    "sentence-transformers>=5.0",
+    "accelerate>=1.0",
+    "datasets>=3.0",
+    "scikit-learn>=1.5",
+    "seqeval>=1.2",
+    "rank-bm25>=0.2.2",
+]
+
+[dependency-groups]
+dev = ["pytest>=8.3", "respx>=0.21"]
+
+[build-system]
+requires = ["hatchling"]
+build-backend = "hatchling.build"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/travel_assistant"]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+pythonpath = ["src"]              # 不依賴 .venv 裡的 .pth（macOS 可能把它標成 hidden，Python 3.13 會略過）
+addopts = "-m 'not ollama and not network and not slow'"
+markers = [
+    "ollama: needs a running Ollama server with the configured model (uv run pytest -m ollama)",
+    "network: calls real public APIs such as Nominatim / OSRM (uv run pytest -m network)",
+    "slow: trains or loads big models, minutes on CPU (uv run pytest -m slow)",
+]
