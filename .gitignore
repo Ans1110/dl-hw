@@ -9,3 +9,4 @@ models/
 data/cache/
 data/opendata/
 ./claude-flow
+.DS_Store
